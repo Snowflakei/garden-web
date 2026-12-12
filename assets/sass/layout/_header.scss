@@ -1,0 +1,27 @@
+.header {
+    padding: 20px 0;
+    &__nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        &__list {
+            display: flex;
+            gap: 32px;
+        }
+        &__item {
+            @include text($black, 500)
+        }
+        &__cart img {
+            display: block;
+            width: auto;
+            height: auto;
+        }
+    }
+    .site-logo {
+        img {
+            display: block;
+            width: 70px;
+            height: 70px;
+        }
+    }
+}

@@ -1,0 +1,43 @@
+@mixin title($color, $weight) {
+    font-size: 96px;
+    color: $color;
+    font-weight: $weight;
+}
+
+@mixin content($color, $weight) {
+    font-size: 64px;
+    font-weight: $weight;
+    color: $color;
+}
+@mixin subtitle($color, $weight) {
+    font-size: 40px;
+    font-weight: $weight;
+    color: $color;
+}
+
+
+@mixin text($color, $weight) {
+    font-size: 20px;
+    font-weight: $weight;
+    color: $color;
+}
+@mixin small-text($color, $weight) {
+    font-size: 16px;
+    font-weight: $weight;
+    color: $color;
+}
+
+@mixin btn($width, $height, $color, $bgColor, $borderColor, $padding, $radius) {
+    width: $width;
+    height: $height;
+    @include text($color, 500);
+    background-color: $bgColor;
+    border: 1px solid $borderColor;
+    padding: $padding;
+    border-radius: $radius;
+    transition: $tr;
+    &:hover {
+        background-color: $color;
+        color: $bgColor;
+    }
+}

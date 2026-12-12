@@ -1,0 +1,39 @@
+.category {
+    padding: 80px 0;
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+    }
+    &__title {
+        @include content($black, 700);
+    }
+    &__btn {
+        @include btn(auto, auto, $grey, transparent, $grey, 8px 16px, 5px);
+    }
+    &__cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    &__card {
+        min-width: 250px;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+        border-radius: 5px;
+        &__image {
+            img {
+                width: auto;
+                height: auto;
+                border-radius: 10px;
+            }
+        }
+        &__category__card__info p {
+            @include text($black, 500)
+        }
+    }
+}
