@@ -1,32 +1,89 @@
 @mixin title($color, $weight) {
     font-size: 96px;
+    line-height: 1.05;
     color: $color;
     font-weight: $weight;
+
+    @media (max-width: 991px) {
+        font-size: 64px;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 48px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 36px;
+    }
 }
 
 @mixin content($color, $weight) {
     font-size: 64px;
-    font-weight: $weight;
+    line-height: 1.1;
     color: $color;
-}
-@mixin subtitle($color, $weight) {
-    font-size: 40px;
     font-weight: $weight;
-    color: $color;
+
+    @media (max-width: 991px) {
+        font-size: 48px;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 38px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 28px;
+    }
 }
 
+@mixin subtitle($color, $weight) {
+    font-size: 40px;
+    line-height: 1.2;
+    color: $color;
+    font-weight: $weight;
+
+    @media (max-width: 991px) {
+        font-size: 32px;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 26px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 22px;
+    }
+}
 
 @mixin text($color, $weight) {
     font-size: 20px;
-    font-weight: $weight;
+    line-height: 1.4;
     color: $color;
-}
-@mixin small-text($color, $weight) {
-    font-size: 16px;
     font-weight: $weight;
-    color: $color;
+
+    @media (max-width: 768px) {
+        font-size: 17px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 15px;
+    }
 }
 
+@mixin small-text($color, $weight) {
+    font-size: 16px;
+    line-height: 1.4;
+    color: $color;
+    font-weight: $weight;
+
+    @media (max-width: 768px) {
+        font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 13px;
+    }
+}
 @mixin btn($width, $height, $color, $bgColor, $borderColor, $padding, $radius) {
     width: $width;
     height: $height;

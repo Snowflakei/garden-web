@@ -14,20 +14,27 @@
                 <nav class="header__nav">
                     <a class="site-logo" href="./index.html"><img src="./assets/img/base/logo.svg" alt="site's logo"></a>
                     <ul class="header__nav__list">
-                        <li class="header__nav__item">Main Page</li>
-                        <li class="header__nav__item">Categories</li>
-                        <li class="header__nav__item">All products</li>
-                        <li class="header__nav__item">All sales</li>
+                        <li class="header__nav__item"><a href="index.html#intro">Main Page</a></li>
+                        <li class="header__nav__item"><a href="./cateogry.html">Categories</a></li>
+                        <li class="header__nav__item"><a href="./products.html">All products</a></li>
+                        <li class="header__nav__item"><a href="./index.html#sale">All sales</a></li>
                     </ul>
-                    <div class="header__nav__cart">
-                        <a href="#"><img src="./assets/img/base/cart-icon.svg" alt="cart-icon"></a>
+                    <div class="header__nav__actions">
+                        <div class="header__nav__cart">
+                            <a href="./cart.html"><img src="./assets/img/base/cart-icon.svg" alt="cart-icon"></a>
+                        </div>
+                        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
                     </div>
                 </nav>
             </div>
         </header>
-
+        <div class="overlay"></div>
         <main>
-            <section class="intro">
+            <section class="intro" id="intro">
                 <div class="container">
                     <div class="intro__content">
                         <h1 class="intro__title">Amazing Discounts on Garden Products!</h1>
@@ -35,12 +42,12 @@
                     </div>
                 </div>
             </section>
-            <section class="category">
+            <section class="category" id="category">
                 <div class="container">
                     <div class="category__content">
                         <div class="category__top">
                             <h2 class="category__title">Categories</h2>
-                            <button class="category__btn">All categories</button>
+                            <a href="./cateogry.html" class="category__btn">All categories</a>
                         </div>
                         <div class="category__cards">
                             <div class="category__card">
@@ -95,53 +102,16 @@
                     </div>
                 </div>
             </section>
-            <section class="sale">
+            <section class="sale" id="sale">
                 <div class="container">
                     <div class="sale__content">
                         <div class="sale__top">
                             <h2 class="sale__title">Sale</h2>
-                            <button class="sale__btn">All sales</button>
+                            <a href="./products.html" class="sale__btn">All sales</a>
                         </div>
-                        <div class="sale__cards">
-                            <div class="sale__card">
-                                <div class="sale__card__image">
-                                    <img src="" alt="image from api">
-                                </div>
-                                <div class="sale__card__info">
-                                    <p>Flower (API)</p>
-                                    <h3>$100 (api) <del>$200 (api)</del></h3>
-                                </div>
-                                <div class="sale__discount">-25% (api)</div>
-                            </div>
-                            <div class="sale__card">
-                                <div class="sale__card__image">
-                                    <img src="" alt="image from api">
-                                </div>
-                                <div class="sale__card__info">
-                                    <p>Flower (API)</p>
-                                    <h3>$100 (api) <del>$200 (api)</del></h3>
-                                </div>
-                                <div class="sale__discount">-25% (api)</div>
-                            </div>
-                            <div class="sale__card">
-                                <div class="sale__card__image">
-                                    <img src="" alt="image from api">
-                                </div>
-                                <div class="sale__card__info">
-                                    <p>Flower (API)</p>
-                                    <h3>$100 (api) <del>$200 (api)</del></h3>
-                                </div>
-                                <div class="sale__discount">-25% (api)</div>
-                            </div>
-                            <div class="sale__card">
-                                <div class="sale__card__image">
-                                    <img src="" alt="image from api">
-                                </div>
-                                <div class="sale__card__info">
-                                    <p>Flower (API)</p>
-                                    <h3>$100 (api) <del>$200 (api)</del></h3>
-                                </div>
-                                <div class="sale__discount">-25% (api)</div>
+                        <div class="swiper sale__swiper">
+                            <div class="swiper-wrapper sale__cards">
+
                             </div>
                         </div>
                     </div>
@@ -177,13 +147,6 @@
                 </div>
             </section>
         </main>
-
-        <!-- <footer class="footer">
-            <div class="container">
-                <nav class="footer__nav"></nav>
-            </div>
-        </footer> -->
-
         <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
         <script src="./assets/js/index.js"></script>
     </body>

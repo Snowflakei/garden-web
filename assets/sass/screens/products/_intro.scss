@@ -1,0 +1,214 @@
+.intro {
+    padding: 120px 0;
+    width: 100%;
+    max-width: 100%;
+    @media (max-width: 768px) {
+        padding: 96px 0 60px;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    &__title {
+        @include content($black, 700);
+        margin: 0;
+    }
+
+    &__form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px 36px;
+        min-width: 0;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+        }
+
+        &__filter-price,
+        &__filter-discount,
+        &__filter-sort {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            min-width: 0;
+
+            span {
+                @include text($black, 600);
+                white-space: nowrap;
+            }
+        }
+
+        &__filter-discount {
+            cursor: pointer;
+
+            input[type='checkbox'] {
+                width: 24px;
+                height: 24px;
+                flex-shrink: 0;
+                cursor: pointer;
+                accent-color: $green;
+            }
+        }
+
+        input[type='number'],
+        select {
+            min-width: 0;
+            padding: 8px 14px;
+            border: 1px solid $grey;
+            border-radius: 6px;
+            background-color: $white;
+            @include small-text($black, 500);
+        }
+
+        input[type='number'] {
+            width: 112px;
+
+            &::placeholder {
+                color: $dark-grey;
+            }
+
+            @media (max-width: 768px) {
+                flex: 1 1 110px;
+                width: auto;
+            }
+        }
+
+        select {
+            min-width: 175px;
+            max-width: 100%;
+            cursor: pointer;
+
+            @media (max-width: 768px) {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+        }
+    }
+
+    // ======================== //
+    // Сетка карточек на FLEX   //
+    // ======================== //
+    &__cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        width: 100%;
+        min-width: 0;
+
+        @media (max-width: 768px) {
+            gap: 16px;
+        }
+    }
+
+    &__card {
+        // 4 колонки: вычитаем 3 промежутка по 24px (72px) и делим на 4
+        flex: 0 1 calc((100% - 72px) / 4);
+        display: flex;
+        flex-direction: column;
+        border: 1px solid $grey;
+        border-radius: 10px;
+        background-color: $white;
+        overflow: hidden;
+        position: relative;
+        min-width: 0;
+        transition: $tr;
+
+        // 3 колонки: вычитаем 2 промежутка по 24px (48px)
+        @media (max-width: 1100px) {
+            flex: 0 1 calc((100% - 48px) / 3);
+        }
+
+        // 2 колонки: вычитаем 1 промежуток 16px
+        @media (max-width: 768px) {
+            flex: 0 1 calc((100% - 16px) / 2);
+        }
+
+        // 1 колонка на мобильных
+        @media (max-width: 480px) {
+            flex: 1 1 100%;
+        }
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        &__image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background-color: $white;
+            border-bottom: 1px solid $grey;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                max-width: 100%;
+                object-fit: cover;
+                display: block;
+                transition: $tr;
+            }
+        }
+
+        &:hover &__image img {
+            transform: scale(1.04);
+        }
+
+        &__discount {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background-color: $green;
+            color: $white;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        &__info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+            min-width: 0;
+
+            @media (max-width: 768px) {
+                padding: 14px;
+                gap: 8px;
+            }
+
+            p {
+                @include text($black, 500);
+                margin: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            h3 {
+                @include subtitle($black, 600);
+                display: flex;
+                align-items: baseline;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 0;
+
+                del {
+                    @include text($dark-grey, 500);
+                }
+            }
+        }
+    }
+}

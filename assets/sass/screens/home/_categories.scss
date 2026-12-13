@@ -1,0 +1,81 @@
+.category {
+    padding: 80px 0;
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    &__title {
+        @include content($black, 700);
+        line-height: 1.1;
+    }
+
+    &__btn {
+        @include btn(auto, auto, $grey, transparent, $grey, 8px 16px, 10px);
+        white-space: nowrap;
+        flex-shrink: 0;
+        &:hover {
+            color: $white;
+        }
+        &::before {
+            content: '';
+            padding: 1px;
+            background-color: $grey;
+            width: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            position: absolute;
+            right: 171px;
+        }
+
+    }
+
+    &__cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    &__card {
+        min-width: 0;
+        flex: 1 1 250px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+        border-radius: 5px;
+
+        &__image {
+            width: 100%;
+
+            img {
+                max-width: 100%;
+                width: 100%;
+                height: auto;
+                display: block;
+                border-radius: 10px;
+            }
+        }
+
+        &__info p {
+            @include text($black, 500);
+        }
+    }
+}
+@media (max-width: 991px) {
+    .category {
+        &__btn::before {
+            content: none;
+        }
+    }
+}

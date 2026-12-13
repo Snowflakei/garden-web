@@ -3,10 +3,9 @@
 @import './global';
 @import './layout/header';
 
-@import './screens/intro';
-@import './screens/categories';
-@import './screens/get';
-@import './screens/sale';
-@import './screens/contact';
+@import './screens/home/intro';
+@import './screens/home/categories';
+@import './screens/home/get';
+@import './screens/home/sale';
+@import './screens/home/contact';
 
-@import './layout/footer';
