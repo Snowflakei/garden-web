@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Cart | Order</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="./assets/sass/cart.css" />
+    </head>
+    <body>
+        <header class="header">
+            <div class="container">
+                <nav class="header__nav">
+                    <a class="site-logo" href="./index.html"><img src="./assets/img/base/logo.svg" alt="site's logo"></a>
+                    <ul class="header__nav__list">
+                        <li class="header__nav__item"><a href="./index.html">Main Page</a></li>
+                        <li class="header__nav__item"><a href="./cateogry.html">Categories</a></li>
+                        <li class="header__nav__item"><a href="./products.html">All products</a></li>
+                        <li class="header__nav__item"><a href="./index.html#sale">All sales</a></li>
+                    </ul>
+                    <div class="header__nav__actions">
+                        <div class="header__nav__cart">
+                            <a href="#"><img src="./assets/img/base/cart-icon.svg" alt="cart-icon"></a>
+                        </div>
+                        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <div class="overlay"></div>
+        <main>
+            <section class="intro">
+                <div class="container">
+                    <div class="intro__content">
+                        <div class="intro__top">
+                            <h1 class="intro__title">Shopping cart</h1>
+                            <a class="intro__link" href="./products.html">Back to the store</a>
+                        </div>
+                        <div class="intro__order">
+                            <div class="intro__order__products">
+                                <div class="intro__order__product">
+                                    <div class="intro__order__product__image">
+                                        <img src="" alt="image from api">
+                                    </div>
+                                    <div class="intro__order__product__info">
+                                        <div class="intro__order__product__info__top">
+                                            <h3>API NAME</h3>
+                                            <button type="click"><i class="fa-solid fa-xmark"></i></button>
+                                        </div>
+                                        <div class="intro__order__product__info__bottom">
+                                            <div class="quantity">
+                                                <button>-</button>
+                                                <p>1</p>
+                                                <button>+</button>
+                                            </div>
+                                            <h2>$100 <del>$200</del></h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <form action="#" class="intro__order__form">
+                                <div class="intro__order__form__info">
+                                    <h3>Order details</h3>
+                                    <h4>4(api) items</h4>
+                                    <p>Total <span>$541 (counting)</span></p>
+                                </div>
+                                <div class="intro__order__form__data">
+                                    <input type="text" name="name" placeholder="Name">
+                                    <input type="tel" name="number" placeholder="Phone number">
+                                    <input type="email" name="email" placeholder="Email">
+                                    <button type="submit" class="intro__order__form__submit">Order</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="intro__notify">
+                        <div class="intro__notify__descr">
+                            <h2>Congratulations!</h2>
+                            <p>Your order has been successfully placed on the website.</p>
+                            <p>A manager will contact you shortly to confirm your order.</p>
+                        </div>
+                        <button class="intro__notify__close"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+            </section>
+            <section class="contact">
+                <div class="container">
+                    <div class="contact__content">
+                        <h2 class="contact__title">Contact</h2>
+                        <div class="contact__infos">
+                            <div class="contact__info">
+                                <p>Phone</p>
+                                <h3>+7 (499) 350-66-04</h3>
+                            </div>
+                            <div class="contact__info">
+                                <p>Socials</p>
+                                <div class="contact__info__socials">
+                                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                                </div>
+                            </div>
+                            <div class="contact__info">
+                                <p>Address</p>
+                                <h3>Dubininskaya Ulitsa, 96, Moscow, Russia, 115093</h3>
+                            </div>
+                            <div class="contact__info">
+                                <p>Working Hours</p>
+                                <h3>24 hours a day</h3>
+                            </div>
+                        </div>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5992.224109984567!2d69.24305757417187!3d41.32817665999686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1797091816293!5m2!1sen!2s" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+        <script src="./assets/js/index.js"></script>
+    </body>
+</html>

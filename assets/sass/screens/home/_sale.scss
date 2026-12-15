@@ -1,0 +1,143 @@
+.sale {
+    padding: 80px 0;
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+    }
+
+    &__title {
+        @include content($black, 700);
+        position: relative;
+
+    }
+
+    &__btn {
+        @include btn(auto, auto, $grey, transparent, $grey, 8px 16px, 10px);
+        white-space: nowrap;
+        flex-shrink: 0;
+        &:hover {
+            color: $white;
+        }
+        &::before {
+            content: '';
+            padding: 1px;
+            background-color: $grey;
+            width: 54%;
+            top: 50%;
+            transform: translateY(-50%);
+            position: absolute;
+            right: 115px;
+        }
+    }
+
+    &__swiper {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        padding-bottom: 36px;
+    }
+
+    &__cards {
+        align-items: stretch;
+    }
+
+    &__card {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        border-radius: 10px;
+        border: 1px solid $grey;
+        background-color: $white;
+        overflow: hidden;
+        position: relative;
+        box-sizing: border-box;
+        min-width: 0;
+        
+        &__image {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 1px solid $grey;
+            flex-shrink: 0;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        &__info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+            min-width: 0;
+
+            p {
+                @include text($black, 500);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                margin: 0;
+            }
+
+            h3 {
+                @include subtitle($black, 600);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin: 0;
+
+                del {
+                    @include text($grey, 500);
+                }
+            }
+        }
+    }
+
+    &__discount {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background-color: $green;
+        color: $white;
+        padding: 4px 8px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+
+.sale__swiper .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: $black;
+    opacity: 1;
+}
+
+.sale__swiper .swiper-pagination-bullet-active {
+    background: $green;
+    transform: scale(1.1);
+}
+@media (max-width: 991px) {
+    .sale {
+        &__btn::before {
+            content: none;
+        }
+    }
+}

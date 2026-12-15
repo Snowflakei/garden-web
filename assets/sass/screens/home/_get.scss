@@ -1,0 +1,93 @@
+.get {
+    position: relative;
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        background: $bg-color;
+        padding: 32px 32px 0 32px;
+        border-radius: 10px;
+        min-width: 0;
+        @media (max-width: 768px) {
+            padding: 24px 20px 0 20px;
+        }
+    }
+
+    &__title {
+        text-align: center;
+        @include content($white, 700);
+        margin: 0;
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        @media (max-width: 992px) {
+            flex-wrap: wrap-reverse;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex: 1 1 320px;
+        min-width: 0;
+        padding-bottom: 32px;
+        input {
+            width: 100%;
+            min-width: 0;
+            border-radius: 5px;
+            background-color: transparent;
+            border: 1px solid $white;
+            @include text($white, 500);
+            padding: 16px 32px;
+
+            &::placeholder {
+                color: $grey;
+            }
+
+            @media (max-width: 768px) {
+                padding: 14px 20px;
+            }
+        }
+
+        button {
+            @include btn(auto, auto, $black, $white, transparent, 16px 56px, 5px);
+            max-width: 100%;
+        }
+    }
+
+    &__notify {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        background-color: $green;
+        color: $white;
+        padding: 20px 28px;
+        border-radius: 10px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        width: min(420px, calc(100% - 32px));
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        &__title {
+            @include subtitle($white, 600);
+        }
+        button {
+            @include btn(auto, auto, $black, $white, transparent, 10px 32px, 5px);
+        }
+    }
+}

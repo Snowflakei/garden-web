@@ -1,0 +1,380 @@
+.intro {
+    padding: 150px 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    position: relative;
+
+    @media (max-width: 768px) {
+        padding: 120px 0;
+    }
+
+    &::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.55);
+        display: none;
+        z-index: 90;
+    }
+
+    &.notify-active::before {
+        display: block;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        min-width: 0;
+
+        @media (max-width: 768px) {
+            gap: 24px;
+        }
+    }
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+
+        @media (max-width: 580px) {
+            flex-direction: column;
+            justify-content: start;
+            align-items: start;
+        }
+    }
+
+    &__title {
+        @include content($black, 700);
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    &__link {
+        @include btn(auto, auto, $dark-grey, transparent, $grey, 8px 16px, 8px);
+        white-space: nowrap;
+        flex-shrink: 0;
+        text-decoration: none;
+
+        &:hover {
+            color: $white;
+            background-color: $grey;
+        }
+
+        &::before {
+            content: '';
+            padding: 1px;
+            width: 40%;
+            position: absolute;
+            height: 1px;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 205px;
+            background-color: $grey;
+
+            @media (max-width: 768px) {
+                display: none;
+            }
+        }
+    }
+
+    &__order {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 32px;
+        width: 100%;
+        min-width: 0;
+
+        @media (max-width: 991px) {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        &__products {
+            flex: 1.6 1 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0;
+
+            @media (max-width: 991px) {
+                flex: 1 1 auto;
+            }
+        }
+
+        &__product {
+            display: flex;
+            align-items: stretch;
+            border: 1px solid $grey;
+            border-radius: 10px;
+            background-color: $white;
+            overflow: hidden;
+            min-width: 0;
+
+            @media (max-width: 575px) {
+                flex-direction: column;
+            }
+
+            &__image {
+                border-right: 1px solid $grey;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: $white;
+                @media (max-width: 575px) {
+                    width: 100%;
+                    border-right: 0;
+                    border-bottom: 1px solid $grey;
+                }
+
+                img {
+                    max-width: 100%;
+                    max-height: 140px;
+                    width: auto;
+                    height: auto;
+                    object-fit: contain;
+                    display: block;
+
+                    @media (max-width: 575px) {
+                        width: 100%;
+                        height: 100%;
+                        max-height: none;
+                        object-fit: cover;
+                    }
+                }
+            }
+
+            &__info {
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 20px 24px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 20px;
+
+                @media (max-width: 768px) {
+                    padding: 16px;
+                    gap: 16px;
+                }
+
+                &__top {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    gap: 12px;
+                    min-width: 0;
+
+                    h3 {
+                        @include text($black, 600);
+                        margin: 0;
+                        min-width: 0;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    button {
+                        width: 28px;
+                        height: 28px;
+                        flex-shrink: 0;
+                        border: 0;
+                        background: transparent;
+                        color: $black;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 18px;
+                        padding: 0;
+
+                        &:hover {
+                            color: $green;
+                        }
+                    }
+                }
+
+                &__bottom {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 16px;
+                    min-width: 0;
+
+                    .quantity {
+                        display: inline-flex;
+                        align-items: center;
+                        border: 1px solid $grey;
+                        border-radius: 6px;
+                        overflow: hidden;
+
+                        button {
+                            width: 38px;
+                            height: 38px;
+                            border: 0;
+                            background: transparent;
+                            color: $black;
+                            font-size: 18px;
+                            cursor: pointer;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+
+                            &:hover {
+                                background-color: $grey;
+                            }
+                        }
+
+                        p {
+                            min-width: 42px;
+                            text-align: center;
+                            margin: 0;
+                            padding: 0 8px;
+                            @include small-text($black, 600);
+                            border-left: 1px solid $grey;
+                            border-right: 1px solid $grey;
+                            line-height: 38px;
+                        }
+                    }
+
+                    h2 {
+                        @include content($black, 700);
+                        margin: 0;
+                        display: flex;
+                        align-items: baseline;
+                        gap: 10px;
+                        flex-wrap: wrap;
+
+                        del {
+                            @include text($dark-grey, 500);
+                        }
+                    }
+                }
+            }
+        }
+
+        &__form {
+            flex: 1 1 340px;
+            min-width: 0;
+            background-color: $grey;
+            border-radius: 10px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+
+            @media (max-width: 768px) {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            &__info {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                min-width: 0;
+
+                h3 {
+                    @include subtitle($black, 700);
+                    margin: 0;
+                }
+
+                h4 {
+                    @include subtitle($dark-grey, 500);
+                    margin: 0;
+                }
+
+                p {
+                    @include subtitle($dark-grey, 500);
+                    margin: 8px 0 0;
+                    display: flex;
+                    align-items: baseline;
+                    justify-content: space-between;
+                    gap: 12px;
+                    flex-wrap: wrap;
+
+                    span {
+                        @include content($black, 700);
+                    }
+                }
+            }
+
+            &__data {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                min-width: 0;
+
+                input {
+                    width: 100%;
+                    min-width: 0;
+                    padding: 14px 18px;
+                    border: 1px solid $grey;
+                    border-radius: 6px;
+                    background-color: $white;
+                    @include small-text($black, 500);
+
+                    &::placeholder {
+                        color: $dark-grey;
+                    }
+                }
+
+                button {
+                    @include btn(100%, auto, $white, $green, $green, 14px 24px, 6px);
+                    margin-top: 8px;
+                    cursor: pointer;
+
+                    &:hover {
+                        opacity: 0.92;
+                    }
+                }
+            }
+        }
+    }
+
+    &__notify {
+        display: none;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        background-color: $green;
+        color: $white;
+        padding: 20px 24px;
+        border-radius: 10px;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(460px, calc(100% - 32px));
+        z-index: 100;
+
+        &__descr {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            h2 {
+                @include subtitle($white, 700);
+                margin: 0;
+            }
+
+            p {
+                @include small-text($white, 500);
+                margin: 0;
+            }
+        }
+
+        &__close {
+            background: transparent;
+            border: 0;
+            color: $white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+        }
+    }
+}

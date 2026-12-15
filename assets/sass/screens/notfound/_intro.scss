@@ -1,0 +1,38 @@
+.intro {
+    padding-top: 150px;
+    padding-bottom: 80px;
+    &__content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 32px;
+        flex-direction: column;
+
+    }
+    &__image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+    &__info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        h1 {
+            @include content($black, 700);
+        }
+        p {
+            @include text($dark-grey, 500);
+        }
+        a {
+            @include btn(200px, auto, $white, $green, $green, 16px 28px, 5px);
+            &:active {
+                border-color: transparent;
+                background-color: $black;
+                color: $white;
+            }
+        }
+    }
+}

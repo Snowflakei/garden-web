@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Garden WEB</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+        <link rel="stylesheet" href="./assets/sass/index.css" />
+    </head>
+    <body>
+        <header class="header">
+            <div class="container">
+                <nav class="header__nav">
+                    <a class="site-logo" href="./index.html"><img src="./assets/img/base/logo.svg" alt="site's logo"></a>
+                    <ul class="header__nav__list">
+                        <li class="header__nav__item"><a href="./index.html">Main Page</a></li>
+                        <li class="header__nav__item"><a href="./cateogry.html">Categories</a></li>
+                        <li class="header__nav__item"><a href="./products.html">All products</a></li>
+                        <li class="header__nav__item"><a href="./index.html#sale">All sales</a></li>
+                    </ul>
+                    <div class="header__nav__actions">
+                        <div class="header__nav__cart">
+                            <a href="./cart.html">
+                                <img src="./assets/img/base/cart-icon.svg" alt="cart-icon">
+                                <span class="header__nav__cart__count">0</span>
+                            </a>
+                        </div>
+                        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <div class="overlay"></div>
+        <main>
+            <section class="intro" id="intro">
+                <div class="container">
+                    <div class="intro__content">
+                        <h1 class="intro__title">Amazing Discounts on Garden Products!</h1>
+                        <a href="./products.html" class="intro__btn">Check out</a>
+                    </div>
+                </div>
+            </section>
+            <section class="category" id="category">
+                <div class="container">
+                    <div class="category__content">
+                        <div class="category__top">
+                            <h2 class="category__title">Categories</h2>
+                            <a href="./cateogry.html" class="category__btn">All categories</a>
+                        </div>
+                        <div class="category__cards">
+                            <a href="./cateogry.html" class="category__card">
+                                <div class="category__card__image">
+                                    <img src="./assets/img/home/categories/1.png" alt="plante image">
+                                </div>
+                                <div class="category__card__info">
+                                    <p>Fertilizer</p>
+                                </div>
+                            </a>
+                            <a href="./cateogry.html" class="category__card">
+                                <div class="category__card__image">
+                                    <img src="./assets/img/home/categories/2.png" alt="plante image">
+                                </div>
+                                <div class="category__card__info">
+                                    <p>Protective products and septic tanks</p>
+                                </div>
+                            </a>
+                            <a href="./cateogry.html" class="category__card">
+                                <div class="category__card__image">
+                                    <img src="./assets/img/home/categories/3.png" alt="plante image">
+                                </div>
+                                <div class="category__card__info">
+                                    <p>Planting material	</p>
+                                </div>
+                            </a>
+                            <a href="./cateogry.html" class="category__card">
+                                <div class="category__card__image">
+                                    <img src="./assets/img/home/categories/4.png" alt="plante image">
+                                </div>
+                                <div class="category__card__info">
+                                    <p>Tools and equipment</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="get">
+                <div class="container">
+                    <div class="get__content">
+                        <h2 class="get__title">5% off on the first order</h2>
+                        <div class="get__info">
+                            <img src="./assets/img/home/get/bg.png" alt="bg">
+                            <form action="#" class="get__form">
+                                <input type="text" name="name" placeholder="name" required>
+                                <input type="tel" name="phone" placeholder="phone" required>
+                                <input type="email" name="email" placeholder="email" required>
+                                <button type="submit">Get a discount</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="get__notify" style="display: none;">
+                        <h2 class="get__notify__title">TEXT API</h2>
+                        <button type="button" class="get__notify__btn">OK</button>
+                    </div>
+                </div>
+            </section>
+            <section class="sale" id="sale">
+                <div class="container">
+                    <div class="sale__content">
+                        <div class="sale__top">
+                            <h2 class="sale__title">Sale</h2>
+                            <a href="./products.html" class="sale__btn">All sales</a>
+                        </div>
+                        <div class="swiper sale__swiper">
+                            <div class="swiper-wrapper sale__cards">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="contact">
+                <div class="container">
+                    <div class="contact__content">
+                        <h2 class="contact__title">Contact</h2>
+                        <div class="contact__infos">
+                            <div class="contact__info">
+                                <p>Phone</p>
+                                <h3>+7 (499) 350-66-04</h3>
+                            </div>
+                            <div class="contact__info">
+                                <p>Socials</p>
+                                <div class="contact__info__socials">
+                                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                                </div>
+                            </div>
+                            <div class="contact__info">
+                                <p>Address</p>
+                                <h3>Dubininskaya Ulitsa, 96, Moscow, Russia, 115093</h3>
+                            </div>
+                            <div class="contact__info">
+                                <p>Working Hours</p>
+                                <h3>24 hours a day</h3>
+                            </div>
+                        </div>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5992.224109984567!2d69.24305757417187!3d41.32817665999686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1797091816293!5m2!1sen!2s" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+        <script src="./assets/js/index.js"></script>
+    </body>
+</html>
