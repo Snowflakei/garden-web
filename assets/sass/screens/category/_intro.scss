@@ -29,7 +29,6 @@
         text-align: center;
         gap: 16px;
         border-radius: 5px;
-<<<<<<< HEAD
         &:hover {
             p {
                 color: $green;
@@ -38,12 +37,10 @@
         @media (max-width: 991px) {
             flex: 1 1 calc(50% - 8px);
         }
-=======
         @media (max-width: 991px) {
             flex: 1 1 calc(50% - 8px);
         }
 
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         @media (max-width: 575px) {
             flex: 1 1 100%;
         }
@@ -64,10 +61,7 @@
         }
 
         &__info p {
-<<<<<<< HEAD
             transition: $tr;
-=======
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
             @include text($black, 500);
         }
     }

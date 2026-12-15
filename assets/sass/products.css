@@ -109,7 +109,6 @@ li {
   gap: 16px;
 }
 .header__nav__cart {
-<<<<<<< HEAD
   position: relative;
   display: flex;
   align-items: center;
@@ -132,10 +131,8 @@ li {
 }
 .header__nav__cart__count.is-empty {
   display: none;
-=======
   display: flex;
   align-items: center;
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
 }
 
 .burger {
@@ -225,11 +222,8 @@ body.menu-open {
 }
 @media (max-width: 768px) {
   .intro {
-<<<<<<< HEAD
     padding: 140px 0;
-=======
     padding: 96px 0 60px;
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
   }
 }
 .intro__content {
@@ -401,7 +395,6 @@ body.menu-open {
   }
 }
 .intro__card:hover {
-<<<<<<< HEAD
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
 .intro__card .add-to-cart-btn {
@@ -441,11 +434,9 @@ body.menu-open {
   background-color: #282828;
   color: #ffffff;
 }
-=======
   transform: translateY(-4px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
 .intro__card__image {
   position: relative;
   width: 100%;
@@ -564,10 +555,7 @@ body.menu-open {
   display: flex;
   flex-direction: column;
   gap: 30px;
-<<<<<<< HEAD
   padding-bottom: 80px;
-=======
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
 }
 .contact__infos {
   display: flex;

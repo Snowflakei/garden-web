@@ -3,11 +3,8 @@
     width: 100%;
     max-width: 100%;
     @media (max-width: 768px) {
-<<<<<<< HEAD
         padding: 140px 0;
-=======
         padding: 96px 0 60px;
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     }
 
     &__content {
@@ -96,12 +93,9 @@
         }
     }
 
-<<<<<<< HEAD
-=======
     // ======================== //
     // Сетка карточек на FLEX   //
     // ======================== //
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     &__cards {
         display: flex;
         flex-wrap: wrap;
@@ -115,10 +109,7 @@
     }
 
     &__card {
-<<<<<<< HEAD
-=======
         // 4 колонки: вычитаем 3 промежутка по 24px (72px) и делим на 4
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         flex: 0 1 calc((100% - 72px) / 4);
         display: flex;
         flex-direction: column;
@@ -130,23 +121,16 @@
         min-width: 0;
         transition: $tr;
 
-<<<<<<< HEAD
-=======
         // 3 колонки: вычитаем 2 промежутка по 24px (48px)
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         @media (max-width: 1100px) {
             flex: 0 1 calc((100% - 48px) / 3);
         }
 
-<<<<<<< HEAD
-=======
         // 2 колонки: вычитаем 1 промежуток 16px
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         @media (max-width: 768px) {
             flex: 0 1 calc((100% - 16px) / 2);
         }
 
-<<<<<<< HEAD
         @media (max-width: 480px) {
             flex: 1 1 100%;
         }
@@ -164,7 +148,6 @@
                 color: $white;
             }
         }
-=======
         // 1 колонка на мобильных
         @media (max-width: 480px) {
             flex: 1 1 100%;
@@ -175,7 +158,6 @@
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
         }
 
->>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         &__image {
             position: relative;
             width: 100%;
