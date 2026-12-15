@@ -1,6 +1,12 @@
 .intro {
     width: 100%;
+<<<<<<< HEAD
     padding-top: 115px;
+=======
+    max-width: 100%;
+    min-height: 100vh;
+    margin-top: 77px;
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     background: linear-gradient(#00000066),
     url('../../../assets/img/home/intro/bg.png');
     background-position: left bottom;
@@ -8,6 +14,7 @@
     background-repeat: no-repeat;
     &__content {
         width: 100%;
+<<<<<<< HEAD
         height: 100%;
         padding: 118px 0;
         display: flex;
@@ -16,6 +23,15 @@
         align-items: start;
         gap: 28px;
     }
+=======
+        padding: 80px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: self-start;
+        gap: 28px;
+    }
+
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     &__title {
         @include title($white, 700);
         line-height: 1.05;

@@ -1,5 +1,8 @@
 .get {
+<<<<<<< HEAD
     position: relative;
+=======
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     &__content {
         display: flex;
         flex-direction: column;
@@ -7,16 +10,22 @@
         background: $bg-color;
         padding: 32px 32px 0 32px;
         border-radius: 10px;
+<<<<<<< HEAD
         min-width: 0;
         @media (max-width: 768px) {
             padding: 24px 20px 0 20px;
         }
+=======
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     }
 
     &__title {
         text-align: center;
         @include content($white, 700);
+<<<<<<< HEAD
         margin: 0;
+=======
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     }
 
     &__info {
@@ -25,6 +34,7 @@
         justify-content: space-between;
         gap: 24px;
         flex-wrap: wrap;
+<<<<<<< HEAD
         img {
             max-width: 100%;
             height: auto;
@@ -33,6 +43,15 @@
         @media (max-width: 992px) {
             flex-wrap: wrap-reverse;
         }
+=======
+
+        img {
+            max-width: 100%;
+            width: min(748px, 100%);
+            height: auto;
+            display: block;
+        }
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
     }
 
     &__form {
@@ -42,6 +61,10 @@
         flex: 1 1 320px;
         min-width: 0;
         padding-bottom: 32px;
+<<<<<<< HEAD
+=======
+
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         input {
             width: 100%;
             min-width: 0;
@@ -54,14 +77,18 @@
             &::placeholder {
                 color: $grey;
             }
+<<<<<<< HEAD
 
             @media (max-width: 768px) {
                 padding: 14px 20px;
             }
+=======
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         }
 
         button {
             @include btn(auto, auto, $black, $white, transparent, 16px 56px, 5px);
+<<<<<<< HEAD
             max-width: 100%;
         }
     }
@@ -88,6 +115,8 @@
         }
         button {
             @include btn(auto, auto, $black, $white, transparent, 10px 32px, 5px);
+=======
+>>>>>>> f1ea530001489768275a34200e9b6219be6c34d5
         }
     }
 }
