@@ -61,8 +61,24 @@ const allowedPages = [
 let products = []
 let currentProduct = null
 let qty = 1
+let swiper1 = null
 
-// Проверка страницы
+if (document.querySelector(".sale__swiper")) {
+    swiper1 = new Swiper(".sale__swiper", {
+        loop: true,
+        slidesPerView: 1,
+        spaceBetween: 20,
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        breakpoints: {
+            640: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 4, spaceBetween: 24 },
+        },
+    })
+}
+
 function checkPage() {
     const page = window.location.pathname.split("/").pop()
     if (!allowedPages.includes(page)) {
@@ -70,22 +86,24 @@ function checkPage() {
     }
 }
 
-// Слайдер акций
-const swiper1 = new Swiper(".sale__swiper", {
-    loop: true,
-    slidesPerView: 1,
-    spaceBetween: 20,
-    autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
-    },
-    breakpoints: {
-        640: { slidesPerView: 2, spaceBetween: 20 },
-        1024: { slidesPerView: 4, spaceBetween: 24 },
-    },
-})
+function goProduct(id) {
+    window.location.href = `./product.html?id=${id}`
+}
 
-// Загрузка всех товаров
+function getDiscountHtml(item, badgeClass) {
+    let discount = ``
+    let oldPrice = ``
+
+    if (item.discount_percent > 0) {
+        discount = `<div class="${badgeClass}">-${item.discount_percent}%</div>`
+        if (item.discount_price) {
+            oldPrice = `<del>$${item.discount_price}</del>`
+        }
+    }
+
+    return { discount, oldPrice }
+}
+
 function getProducts() {
     if (!salesWrapper && !productsWrapper) return
 
@@ -96,24 +114,14 @@ function getProducts() {
             renderSales(products)
             renderProducts(products)
         })
-        .catch((err) => console.log(err))
 }
 
-// Отрисовка акций
 function renderSales(list) {
     if (!salesWrapper) return
     salesWrapper.innerHTML = ``
 
     list.forEach((item) => {
-        let discount = ``
-        let oldPrice = ``
-
-        if (item.discount_percent > 0) {
-            discount = `<div class="sale__discount">-${item.discount_percent}%</div>`
-            if (item.discount_price) {
-                oldPrice = `<del>$${item.discount_price}</del>`
-            }
-        }
+        const { discount, oldPrice } = getDiscountHtml(item, "sale__discount")
 
         salesWrapper.innerHTML += `
             <div class="sale__card swiper-slide" onclick="goProduct('${item.id}')" style="cursor: pointer;">
@@ -130,10 +138,9 @@ function renderSales(list) {
         `
     })
 
-    swiper1.update()
+    if (swiper1) swiper1.update()
 }
 
-// Отрисовка каталога
 function renderProducts(list) {
     if (!productsWrapper) return
     productsWrapper.innerHTML = ``
@@ -144,15 +151,7 @@ function renderProducts(list) {
     }
 
     list.forEach((item) => {
-        let discount = ``
-        let oldPrice = ``
-
-        if (item.discount_percent > 0) {
-            discount = `<div class="intro__card__discount">-${item.discount_percent}%</div>`
-            if (item.discount_price) {
-                oldPrice = `<del>$${item.discount_price}</del>`
-            }
-        }
+        const { discount, oldPrice } = getDiscountHtml(item, "intro__card__discount")
 
         productsWrapper.innerHTML += `
             <div class="intro__card" onclick="goProduct('${item.id}')" style="cursor: pointer;">
@@ -170,11 +169,6 @@ function renderProducts(list) {
     })
 }
 
-function goProduct(id) {
-    window.location.href = `./product.html?id=${id}`
-}
-
-// Страница одного товара (product.html)
 function getSingleProduct() {
     if (!productTitle) return
 
@@ -187,21 +181,13 @@ function getSingleProduct() {
     }
 
     fetch(`${url}/${id}`)
-        .then((res) => {
-            if (!res.ok) {
-                throw new Error("Not found")
-            }
-            return res.json()
-        })
+        .then((res) => res.json())
         .then((data) => {
             if (!data || !data.id) {
                 window.location.href = "./notfound.html"
                 return
             }
             renderProduct(data)
-        })
-        .catch(() => {
-            window.location.href = "./notfound.html"
         })
 }
 
@@ -258,38 +244,18 @@ function initProductPage() {
     if (addProductBtn) {
         addProductBtn.addEventListener("click", () => {
             if (!currentProduct) return
-
-            const cartItems = getCart()
-            const found = cartItems.find((el) => String(el.id) === String(currentProduct.id))
-
-            if (found) {
-                found.quantity += qty
-            } else {
-                cartItems.push({
-                    id: currentProduct.id,
-                    name: currentProduct.name,
-                    price: Number(currentProduct.price),
-                    discount_price: currentProduct.discount_price ? Number(currentProduct.discount_price) : null,
-                    discount_percent: Number(currentProduct.discount_percent) || 0,
-                    image: currentProduct.image,
-                    quantity: qty,
-                })
-            }
-
-            saveCart(cartItems)
-            renderCart()
+            addProductToCart(currentProduct, qty)
         })
     }
 }
 
-// Фильтры и сортировка
 function filterProducts() {
     const min = minInput && minInput.value ? Number(minInput.value) : 0
     const max = maxInput && maxInput.value ? Number(maxInput.value) : Infinity
     const onlyDiscount = discountInput ? discountInput.checked : false
     const sort = sortSelect ? sortSelect.value : "default"
 
-    let result = products.filter((item) => {
+    const result = products.filter((item) => {
         const price = Number(item.price)
         const discount = Number(item.discount_percent) || 0
         return price >= min && price <= max && (!onlyDiscount || discount >= 1)
@@ -297,8 +263,7 @@ function filterProducts() {
 
     if (sort === "price-asc") {
         result.sort((a, b) => Number(a.price) - Number(b.price))
-    }
-    if (sort === "price-desc") {
+    } else if (sort === "price-desc") {
         result.sort((a, b) => Number(b.price) - Number(a.price))
     }
 
@@ -317,7 +282,6 @@ function initFilters() {
     })
 }
 
-// Бургер-меню и перенос корзины
 function syncCart() {
     if (!cart || !navList || !navActions) return
 
@@ -351,7 +315,6 @@ function initMenu() {
     }
 }
 
-// Отправка в Telegram
 function sendTelegram(text) {
     return fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
         method: "POST",
@@ -360,7 +323,6 @@ function sendTelegram(text) {
     }).then((res) => res.json())
 }
 
-// Форма скидки (.get)
 function showNotify(msg) {
     if (!notify || !notifyTitle) return
     notifyTitle.textContent = msg
@@ -386,22 +348,19 @@ function initGetForm() {
             return
         }
 
-        const text = `Новая заявка на скидку 5%\nИмя: ${data.name}\nТелефон: ${data.phone}\nEmail: ${data.email}`
+        const text = `Данные:\nИмя: ${data.name}\nТелефон: ${data.phone}\nEmail: ${data.email}`
 
-        sendTelegram(text)
-            .then((res) => {
-                if (res.ok) {
-                    showNotify("Your information is successfully sent")
-                    getForm.reset()
-                } else {
-                    showNotify("Failed to send message")
-                }
-            })
-            .catch(() => showNotify("Network error"))
+        sendTelegram(text).then((res) => {
+            if (res.ok) {
+                showNotify("Your information is successfully sent")
+                getForm.reset()
+            } else {
+                showNotify("Failed to send message")
+            }
+        })
     })
 }
 
-// Уведомление в корзине (.intro__notify)
 function openCartNotify(title, text1, text2) {
     if (!cartNotify || !cartNotifyTitle) return
 
@@ -425,7 +384,6 @@ function initCartNotify() {
     if (cartNotifyClose) cartNotifyClose.addEventListener("click", closeCartNotify)
 }
 
-// Корзина (localStorage)
 function getCart() {
     const saved = localStorage.getItem(CART_KEY)
     return saved ? JSON.parse(saved) : []
@@ -441,6 +399,7 @@ function updateCartBadge() {
 
     const items = getCart()
     let count = 0
+
     items.forEach((item) => {
         count += item.quantity
     })
@@ -449,15 +408,12 @@ function updateCartBadge() {
     cartCountBadge.classList.toggle("is-empty", count === 0)
 }
 
-function addToCart(id) {
-    const prod = products.find((item) => String(item.id) === String(id))
-    if (!prod) return
-
+function addProductToCart(prod, count = 1) {
     const items = getCart()
-    const found = items.find((item) => String(item.id) === String(id))
+    const found = items.find((item) => String(item.id) === String(prod.id))
 
     if (found) {
-        found.quantity += 1
+        found.quantity += count
     } else {
         items.push({
             id: prod.id,
@@ -466,12 +422,18 @@ function addToCart(id) {
             discount_price: prod.discount_price ? Number(prod.discount_price) : null,
             discount_percent: Number(prod.discount_percent) || 0,
             image: prod.image,
-            quantity: 1,
+            quantity: count,
         })
     }
 
     saveCart(items)
     renderCart()
+}
+
+function addToCart(id) {
+    const prod = products.find((item) => String(item.id) === String(id))
+    if (!prod) return
+    addProductToCart(prod, 1)
 }
 
 function changeQuantity(id, delta) {
@@ -509,7 +471,7 @@ function renderSummary(items) {
         cartCountEl.textContent = `${count} ${count === 1 ? "item" : "items"}`
     }
     if (cartTotalEl) {
-        cartTotalEl.textContent = `$${total.toFixed(2).replace(".", ",")}`
+        cartTotalEl.textContent = `$${total}`
     }
 }
 
@@ -590,29 +552,27 @@ function initCartOrder() {
         })
 
         const orderText =
-            `Новый заказ\n` +
+            `Заказ:\n` +
             `Имя: ${data.name}\n` +
             `Телефон: ${data.number}\n` +
             `Email: ${data.email}\n\n` +
             `Товары:\n${productsText}\n` +
             `Итого: $${total}`
 
-        sendTelegram(orderText)
-            .then((res) => {
-                if (res.ok) {
-                    saveCart([])
-                    renderCart()
-                    cartOrderForm.reset()
-                    openCartNotify(
-                        "Congratulations!",
-                        "Your order has been successfully placed on the website.",
-                        "A manager will contact you shortly to confirm your order."
-                    )
-                } else {
-                    openCartNotify("Error", "Failed to send order.")
-                }
-            })
-            .catch(() => openCartNotify("Error", "Network error."))
+        sendTelegram(orderText).then((res) => {
+            if (res.ok) {
+                saveCart([])
+                renderCart()
+                cartOrderForm.reset()
+                openCartNotify(
+                    "Congratulations!",
+                    "Your order has been successfully placed on the website.",
+                    "A manager will contact you shortly to confirm your order."
+                )
+            } else {
+                openCartNotify("Error", "Failed to send order.")
+            }
+        })
     })
 }
 

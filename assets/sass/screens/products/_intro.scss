@@ -1,12 +1,6 @@
 .intro {
     padding: 120px 0;
     width: 100%;
-    max-width: 100%;
-    @media (max-width: 768px) {
-        padding: 140px 0;
-        padding: 96px 0 60px;
-    }
-
     &__content {
         display: flex;
         flex-direction: column;
@@ -109,7 +103,6 @@
     }
 
     &__card {
-        // 4 колонки: вычитаем 3 промежутка по 24px (72px) и делим на 4
         flex: 0 1 calc((100% - 72px) / 4);
         display: flex;
         flex-direction: column;
@@ -121,34 +114,14 @@
         min-width: 0;
         transition: $tr;
 
-        // 3 колонки: вычитаем 2 промежутка по 24px (48px)
         @media (max-width: 1100px) {
             flex: 0 1 calc((100% - 48px) / 3);
         }
 
-        // 2 колонки: вычитаем 1 промежуток 16px
         @media (max-width: 768px) {
             flex: 0 1 calc((100% - 16px) / 2);
         }
 
-        @media (max-width: 480px) {
-            flex: 1 1 100%;
-        }
-        &:hover {
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-        }
-        .add-to-cart-btn {
-            @include btn(auto, auto, $white, $green, $green, 16px 32px, 10px);
-            &:hover {
-                background-color: transparent;
-            }
-            &:active {
-                border: transparent;
-                background-color: $black;
-                color: $white;
-            }
-        }
-        // 1 колонка на мобильных
         @media (max-width: 480px) {
             flex: 1 1 100%;
         }
@@ -158,19 +131,38 @@
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
         }
 
+        .add-to-cart-btn {
+            @include btn(auto, auto, $white, $green, $green, 16px 32px, 10px);
+
+            &:hover {
+                background-color: transparent;
+            }
+
+            &:active {
+                border: transparent;
+                background-color: $black;
+                color: $white;
+            }
+        }
+
         &__image {
             position: relative;
             width: 100%;
-            aspect-ratio: 4 / 3;
+            height: 240px;
+            flex-shrink: 0;
             background-color: $white;
             border-bottom: 1px solid $grey;
             overflow: hidden;
 
+            @media (max-width: 768px) {
+                height: 180px;
+            }
+
             img {
                 width: 100%;
                 height: 100%;
-                max-width: 100%;
                 object-fit: cover;
+                object-position: center;
                 display: block;
                 transition: $tr;
             }

@@ -1,9 +1,5 @@
 .intro {
-    width: 100%;
     padding-top: 115px;
-    max-width: 100%;
-    min-height: 100vh;
-    margin-top: 77px;
     background: linear-gradient(#00000066),
     url('../../../assets/img/home/intro/bg.png');
     background-position: left bottom;
@@ -12,54 +8,31 @@
     &__content {
         width: 100%;
         height: 100%;
-        padding: 118px 0;
+        padding: 120px 0;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: start;
         gap: 28px;
     }
-        padding: 80px 0;
-        display: flex;
-        flex-direction: column;
-        align-items: self-start;
-        gap: 28px;
-    }
-
     &__title {
         @include title($white, 700);
         line-height: 1.05;
         width: 100%;
-        margin: 0;
-        overflow-wrap: break-word;
     }
-
     &__btn {
         @include btn(auto, auto, $white, $green, $green, 16px 56px, 5px);
         cursor: pointer;
-
         &:hover {
-            background-color: transparent;
+            border-color: transparent;
+            background-color: $white;
+            color: $green;
         }
     }
-}
-
-@media (max-width: 768px) {
-    .intro {
-        margin-top: 72px;
-        min-height: 80vh;
+    @media (max-width: 768px) {
+        padding-top: 120px;
+        min-height: 100vh;
         background-position: center;
-
-        &__content {
-            padding-top: 48px;
-            gap: 24px;
-        }
-
-        &__title {
-            font-size: 48px;
-            line-height: 1.05;
-        }
-
         &__btn {
             padding: 14px 36px;
         }

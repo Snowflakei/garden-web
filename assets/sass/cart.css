@@ -131,6 +131,8 @@ li {
 }
 .header__nav__cart__count.is-empty {
   display: none;
+}
+.header__nav__cart {
   display: flex;
   align-items: center;
 }
@@ -221,11 +223,6 @@ body.menu-open {
   max-width: 100%;
   min-width: 0;
   position: relative;
-}
-@media (max-width: 768px) {
-  .intro {
-    padding: 120px 0;
-  }
 }
 .intro::before {
   content: "";
@@ -370,7 +367,8 @@ body.menu-open {
 }
 .intro__order__product {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 20px;
   border: 1px solid #DDDDDD;
   border-radius: 10px;
   background-color: #ffffff;
@@ -380,44 +378,43 @@ body.menu-open {
 @media (max-width: 575px) {
   .intro__order__product {
     flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
   }
 }
 .intro__order__product__image {
-  border-right: 1px solid #DDDDDD;
+  width: 200px;
+  height: 180px;
+  flex-shrink: 0;
+  border: 1px solid #DDDDDD;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #ffffff;
+  overflow: hidden;
 }
 @media (max-width: 575px) {
   .intro__order__product__image {
     width: 100%;
-    border-right: 0;
+    height: 180px;
+    border: 0;
+    border-radius: 0;
     border-bottom: 1px solid #DDDDDD;
   }
 }
 .intro__order__product__image img {
-  max-width: 100%;
-  max-height: 140px;
-  width: auto;
-  height: auto;
-  -o-object-fit: contain;
-     object-fit: contain;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
   display: block;
-}
-@media (max-width: 575px) {
-  .intro__order__product__image img {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    -o-object-fit: cover;
-       object-fit: cover;
-  }
 }
 .intro__order__product__info {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 20px 24px;
+  padding: 4px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -837,13 +834,11 @@ body.menu-open {
   padding: 0;
 }
 
-
 .contact__content {
   display: flex;
   flex-direction: column;
   gap: 30px;
   padding-bottom: 80px;
-
 }
 .contact__infos {
   display: flex;

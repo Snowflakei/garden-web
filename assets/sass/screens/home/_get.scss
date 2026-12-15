@@ -1,5 +1,6 @@
 .get {
     position: relative;
+
     &__content {
         display: flex;
         flex-direction: column;
@@ -8,6 +9,7 @@
         padding: 32px 32px 0 32px;
         border-radius: 10px;
         min-width: 0;
+
         @media (max-width: 768px) {
             padding: 24px 20px 0 20px;
         }
@@ -23,22 +25,27 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
+        gap: 32px;
+        min-width: 0;
+
         @media (max-width: 992px) {
-            flex-wrap: wrap-reverse;
+            flex-direction: column-reverse;
+            gap: 24px;
         }
 
         img {
-            max-width: 100%;
-            width: min(748px, 100%);
+            flex: 1.6 1 420px;
+            max-width: 748px;
+            width: 100%;
             height: auto;
+            min-width: 0;
             display: block;
+
+            @media (max-width: 992px) {
+                flex: none;
+                max-width: 100%;
+                width: min(560px, 100%);
+            }
         }
     }
 
@@ -46,9 +53,15 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
-        flex: 1 1 320px;
+        flex: 1 1 300px;
         min-width: 0;
         padding-bottom: 32px;
+
+        @media (max-width: 992px) {
+            flex: none;
+            width: 100%;
+            padding-bottom: 12px;
+        }
 
         input {
             width: 100%;
@@ -69,8 +82,8 @@
         }
 
         button {
-            @include btn(auto, auto, $black, $white, transparent, 16px 56px, 5px);
-            max-width: 100%;
+            @include btn(100%, auto, $black, $white, transparent, 16px 56px, 5px);
+            align-self: flex-start;
         }
     }
 
@@ -91,9 +104,11 @@
         width: min(420px, calc(100% - 32px));
         text-align: center;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
         &__title {
             @include subtitle($white, 600);
         }
+
         button {
             @include btn(auto, auto, $black, $white, transparent, 10px 32px, 5px);
         }

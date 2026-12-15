@@ -131,6 +131,8 @@ li {
 }
 .header__nav__cart__count.is-empty {
   display: none;
+}
+.header__nav__cart {
   display: flex;
   align-items: center;
 }
@@ -269,6 +271,11 @@ body.menu-open {
 }
 .introc__card:hover p {
   color: #339933;
+}
+@media (max-width: 991px) {
+  .introc__card {
+    flex: 1 1 calc(50% - 8px);
+  }
 }
 @media (max-width: 991px) {
   .introc__card {
